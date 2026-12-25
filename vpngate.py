@@ -51,7 +51,7 @@ VPNGATE_MIRROR = os.environ.get(
     "https://raw.githubusercontent.com/fdciabdul/Vpngate-Scraper-API/main/json/data.json",
 )
 # 已部署的 Cloudflare Worker 检测接口 (GET /check?proxyip=host:port, 实测确认)
-WORKER_CHECK_URL = os.environ.get("CHECK_WORKER", "https://check.helei.kdns.fr/check?sstp=vpn:vpn@")
+WORKER_CHECK_URL = os.environ.get("CHECK_WORKER", "https://zy.pm507.ccwu.cc/check?sstp=vpn:vpn@")
 CONCURRENCY = max(1, int(os.environ.get("CHECK_CONCURRENCY", "32")))   # 与 Worker 网页端一致的并发模型
 CHECK_TIMEOUT = float(os.environ.get("CHECK_TIMEOUT", "90"))          # 单请求客户端超时 (秒)
 MAX_CHECK_NODES = int(os.environ.get("MAX_CHECK_NODES", "0"))         # 0=不限; 本地测试可设小值
@@ -460,8 +460,26 @@ EDGE_HOSTS = [
     h.strip()
     for h in os.environ.get(
         "EDGE_HOSTS",
-        "saas.072159.xyz:443,hzytjy.cn:443,ali.nonull.pp.ua:443,auto.dolby.dpdns.org:443,"
-        "cdn.cnno.de:443,saas.sin.fan:443,cf.777791.xyz:443",
+        "constitution.congress.gov:443,m.iyf.tv:443,login.rockwellautomation.com:443,www.mastervolt.com:443,www.carousell.sg:443,linear.app:443,"
+        "prizepicks.com:443,coreweave.com:443,www.sloomb.com:443,www.shopify.com:443,www.blibli.com:443,wppaunz.com:443,openai.com:443,"
+        "versantstore.pearson.com:443,www.leics.police.uk:443,spring.io:443,uspto.gov:443,www.deepl.com:443,mfa.gov.ua:443,www.udacity.com:443,"
+        "jobsdb.com:443,guide.for.edu.sg:443,serviceshub.samsclub.com:443,www.jp.pima.gov:443,funko.com:443,www.dentoncounty.gov:443,cf.nyanya.moe:443,"
+        "cf.3666888.xyz:443,cf.xreak.top:443,cdn.ctn32.us.kg:443,hzytjy.cn:443,ping.pe:443,www.whatismyip.com:443,mvnrepository.com:443,dogechain.info:443,"
+        "www.dwk.com:443,icook.tw:443,networksolutions.com:443,duggal.com:443,oxylabs.io:443,www.6i5.com:443,js.org:443,jquery.com:443,crinacle.com:443,"
+        "codeforces.com:443,www.doiting.com:443,cdnjs.loli.net:443,kwiat.com:443,www.ox.ac.uk:443,buyshoes.shop:443,aandd.co.jp:443,time.is:443,cf.777791.xyz:443,"
+        "redis.io:443,www.lbl.gov:443,stlouiscountymo.gov:443,qoj.ac:443,zoominfo.com:443,www.trump.com:443,dynadot.com:443,www.stayaka.com:443,www.eccu.edu:443,"
+        "uptimerobot.com:443,spirol.com:443,encryptedsni.com:443,www.canadatype.com:443,go1.dematic.com:443,www.visa.com.sg:443,registry.npmjs.org:443,db-ip.com:443,"
+        "stonexbullion.com:443,resources.biginterview.com:443,www.nomios.com:443,mail.murata.com:443,cfip.1323123.xyz:443,www.government.is:443,cf.0sm.com:443,"
+        "www.visa.com.au:443,sellerlogic.com:443,gitlab.com:443,kick.com:443,api.uniapi.io:443,www.transgenderdor.org:443,www.trumpinternationalrealty.com:443,"
+        "www.scayle.com:443,nodeloc.cc:443,flightradar24.com:443,smapi.xystem138.com:443,bitsight.com:443,dev.graco.com:443,www.epicgames.com:443,yong.m123.org:443,"
+        "debot.ai:443,my.vultr.com:443,xiaoqi.de:443,ali.nonull.pp.ua:443,www.trumpgolf.com:443,zabc.net:443,www.acces-maroc.ma:443,fn.130519.xyz:443,images.chesscomfiles.com:443,"
+        "liziye.pages.dev:443,www.copilot.com:443,dexari.com:443,api.producthunt.com:443,elegantthemes.com:443,www.apnic.net:443,alternativeto.net:443,i.jpg.dog:443,rocketreach.co:443,"
+        "ovpnspider.com:443,fonts.cdnfonts.com:443,rarbg.proxyninja.org:443,www.itedev.com:443,duckybot.xyz:443,upfile.live:443,cozylife.app:443,totoro.im:443,sanctuarywealth.com:443,"
+        "mox.moxing.lol:443,nist.gov:443,informahealthcare.com:443,pt.btschool.club:443,cdn.nodeimage.com:443,ooo.0o0.ooo:443,ncdc.gov.ng:443,img.imgdd.com:443,skk.moe:443,griditapp.com:443,"
+        "img.dexbug.com:443,cdn.tzpro.xyz:443,ippure.com:443,t.213891.xyz:443,appstorrent.ru:443,hashi.sbs:443,iskills.com:443,i.111666.best:443,brandstudio.com:443,47bt.com:443,app.rebase.tv:443,"
+        "www.jsdelivr.com:443,sharray.net:443,moegirl.icu:443,store.rg-adguard.net:443,autz.org:443,wallpaperflare.com:443,cdn.667891.xyz:443,auto.dolby.dpdns.org:443,cf.877774.xyz:443,mail.zrf.me:443,"
+        "elron.ee:443,digitalocean.com:443,www.vastnovel.com:443,pure.coupert.com:443,dongbanghong.com:443,www.5h.com:443,cfip-ct.stoeaves.us.ci:443,cf.yj250.bond:443,www.galgamex.net:443,www.xiaoshuofen.com:443,"
+        "cdn.2x.nz:443,www.swowd.com:443,www.mlkj888.com:443,p.etime.vip:443,cdns.doon.eu.org:443,cf.468123.xyz:443,www.dg22.top:443,thebeat.gehealthcare.com:443,lt.1930812.xyz:443",
     ).split(",")
     if h.strip()
 ]
@@ -522,8 +540,8 @@ def build_hosts_text(data):
 
 
 # edgetunnel 完整订阅 (vless://) 配置
-EDT_UUID = os.environ.get("EDT_UUID", "90c14586-42a5-4c30-959d-8b36608d67f7")
-EDT_DOMAIN = os.environ.get("EDT_DOMAIN", "ed.xiaolei.qzz.io")
+EDT_UUID = os.environ.get("EDT_UUID", "c5b55edd-5ba5-4b32-885e-9b666f207320")
+EDT_DOMAIN = os.environ.get("EDT_DOMAIN", "zyy.pm507.ccwu.cc")
 EDT_FINGERPRINT = os.environ.get("EDT_FINGERPRINT", "chrome")
 SUB_URL = os.environ.get("SUB_URL", "https://jerylihub.github.io/gate/sub.txt")
 
